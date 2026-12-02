@@ -26,8 +26,12 @@ exact tag (`ghcr.io/calnode/calnode:0.1.0`) if you need stability between upgrad
   existing saved images are unchanged.
 - Pin `tar` to 8.0.5 in the NS8 UI's Yarn resolutions (GHSA-25mm-r35j-6hgm, plus the
   17 `tar` advisories published on 2026-12-02). `tar` 7.5.22 was reached only through
-  `sass -> @parcel/watcher -> node-addon-api -> node-gyp`, a development chain that
-  never runs in the NS8 build; the application runtime is unchanged.
+  `node-gyp`, which Yarn resolves under `node-addon-api` (via `sass -> @parcel/watcher`),
+  `@parcel/watcher` itself and the darwin-only optional `fsevents` (via `vite`). All three
+  hang off devDependencies and never run in the NS8 build; the application runtime is
+  unchanged. On a macOS machine where `node-gyp` has to compile `fsevents` with an empty
+  header cache, the header download fails under `tar` 8; drop the pin once `node-gyp`
+  accepts `tar` 8.
 
 ### Added
 - **Calendar invites can come from Calnode instead of the host's calendar.** A new
