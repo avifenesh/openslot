@@ -110,6 +110,10 @@ test('status, services, images, volumes, backup/log navigation and about survive
   await expect(app.getByText('calnode.service', { exact: true })).toBeVisible();
   await expect(app.getByText('ghcr.io/calnode/calnode:latest')).toBeVisible();
   await expect(app.getByText('calnode-data', { exact: true })).toBeVisible();
+  // Plural headings: vue-i18n 11 has no $tc and picks the form from $t(key, count).
+  for (const name of ['Services', 'App images', 'App volumes']) {
+    await expect(app.getByRole('heading', { name, exact: true })).toBeVisible();
+  }
   await expect(app.getByText('backup.no_backup_configured')).toBeVisible();
   await app.getByText('About', { exact: true }).click();
   await expect(app.getByText('1.2.3', { exact: true })).toBeVisible();

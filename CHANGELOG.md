@@ -32,6 +32,11 @@ exact tag (`ghcr.io/calnode/calnode:0.1.0`) if you need stability between upgrad
   unchanged. On a macOS machine where `node-gyp` has to compile `fsevents` with an empty
   header cache, the header download fails under `tar` 8; drop the pin once `node-gyp`
   accepts `tar` 8.
+- Move the NS8 UI from `vue-i18n` 8 to 11 (GHSA-mp7h-j8pr-w35w, prototype pollution
+  through the locale argument of the merge functions). The views keep `this.$t`; plural
+  headings use `$t(key, count)` because version 11 has no `$tc`.
+- Update `vite` to 8.3.8 in the admin app and the NS8 UI (GHSA-p4f5-76q4-ffq7, code
+  execution through a dev server exposed to the network). Build tool only.
 
 ### Added
 - **Calendar invites can come from Calnode instead of the host's calendar.** A new

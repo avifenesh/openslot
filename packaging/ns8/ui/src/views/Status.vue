@@ -108,7 +108,7 @@
     <!-- services -->
     <cv-row>
       <cv-column class="page-subtitle">
-        <h4>{{ $tc("status.services", 2) }}</h4>
+        <h4>{{ $t("status.services", 2) }}</h4>
       </cv-column>
     </cv-row>
     <cv-row v-if="!loading.getStatus">
@@ -148,7 +148,7 @@
     <!-- images -->
     <cv-row>
       <cv-column class="page-subtitle">
-        <h4>{{ $tc("status.app_images", 2) }}</h4>
+        <h4>{{ $t("status.app_images", 2) }}</h4>
       </cv-column>
     </cv-row>
     <cv-row>
@@ -201,7 +201,7 @@
     <!-- volumes -->
     <cv-row>
       <cv-column class="page-subtitle">
-        <h4>{{ $tc("status.app_volumes", 2) }}</h4>
+        <h4>{{ $t("status.app_volumes", 2) }}</h4>
       </cv-column>
     </cv-row>
     <cv-row>

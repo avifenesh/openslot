@@ -2,7 +2,7 @@
 // Copyright (C) 2023 Nethesis S.r.l.
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-import Vue from "vue";
+import Vue, { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
 import store from "./store";
@@ -38,7 +38,7 @@ for (const f in Filters) {
 Vue.config.productionTip = false;
 
 // i18n
-import VueI18n from "vue-i18n";
+import { createI18n } from "vue-i18n";
 import { loadLanguage } from "./i18n";
 
 loadI18n();
@@ -46,15 +46,24 @@ loadI18n();
 async function loadI18n() {
   const navigatorLang = navigator.language.substring(0, 2);
   const messages = await loadLanguage(navigatorLang);
-  Vue.use(VueI18n);
-  const i18n = new VueI18n();
-  i18n.setLocaleMessage(navigatorLang, messages.default);
-  i18n.locale = navigatorLang;
+  // vue-i18n 11 is a Vue 3 application plugin. The Composition API mode with
+  // global injection serves this.$t and this.$i18n to the options API views.
+  // Its deprecated legacy mode sets $n on every component instance, which the
+  // compat build rejects. There is no $tc: plurals use $t(key, count).
+  const i18n = createI18n({
+    legacy: false,
+    globalInjection: true,
+    locale: navigatorLang,
+    messages: { [navigatorLang]: messages.default },
+  });
 
-  new Vue({
+  // createApp of the compat build carries over what was registered on the
+  // global Vue above (components, directives, filters, mixins, prototype).
+  const app = createApp({
     router,
     store,
-    i18n,
     render: (h) => h(App),
-  }).$mount("#ns8-app");
+  });
+  app.use(i18n);
+  app.mount("#ns8-app");
 }
