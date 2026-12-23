@@ -37,6 +37,8 @@ exact tag (`ghcr.io/calnode/calnode:0.1.0`) if you need stability between upgrad
   headings use `$t(key, count)` because version 11 has no `$tc`.
 - Update `vite` to 8.3.8 in the admin app and the NS8 UI (GHSA-p4f5-76q4-ffq7, code
   execution through a dev server exposed to the network). Build tool only.
+- Update `axios` to 1.23.0 (GHSA-6746-99mh-37fc) and `semver` to 7.8.6
+  (GHSA-rfgr-cjwv-66j6) in the NS8 UI lockfile.
 
 ### Added
 - **Calendar invites can come from Calnode instead of the host's calendar.** A new

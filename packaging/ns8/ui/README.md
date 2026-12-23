@@ -47,8 +47,8 @@ styled settings screenshots to `test-results/`. CI runs these tests.
 They are not a substitute for install/update/backup/restore tests on a real NS8
 cluster; no live cluster was available for this change.
 
-Residual maintenance debt: Carbon 2 / carbon-components and vue-i18n 8 remain
-legacy compatibility dependencies. `yarn npm audit --all --recursive` currently
-reports their **deprecation notices**, but no security advisory. Moving off the
+Residual maintenance debt: Carbon 2 / carbon-components remain legacy
+compatibility dependencies. `yarn npm audit --all --recursive` currently
+reports the carbon-components **deprecation notice**, but no security advisory. Moving off the
 compatibility build should track an NS8 UI library release supporting native
 Vue 3 rather than force-upgrading Carbon beneath its private mixins.
