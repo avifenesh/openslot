@@ -24,8 +24,9 @@ exact tag (`ghcr.io/calnode/calnode:0.1.0`) if you need stability between upgrad
   scaler, preserving aspect ratio, alpha, size limits, no-upscale behavior and
   JPEG/PNG output formats. Resampling changes from Lanczos to Catmull-Rom;
   existing saved images are unchanged.
-- Pin `tar` to 8.0.5 in the NS8 UI's Yarn resolutions (GHSA-25mm-r35j-6hgm, plus the
-  17 `tar` advisories published on 2026-12-02). `tar` 7.5.22 was reached only through
+- Pin `tar` to 8.2.3 in the NS8 UI's Yarn resolutions (GHSA-25mm-r35j-6hgm, the
+  17 `tar` advisories published on 2026-12-02, plus GHSA-q6pp-gp3x-fc7h,
+  GHSA-qxp6-2fh7-hvwj and GHSA-4fq2-59rh-c7cw). `tar` 7.5.22 was reached only through
   `node-gyp`, which Yarn resolves under `node-addon-api` (via `sass -> @parcel/watcher`),
   `@parcel/watcher` itself and the darwin-only optional `fsevents` (via `vite`). All three
   hang off devDependencies and never run in the NS8 build; the application runtime is
